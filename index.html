@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Custom Sort (Bubble Sort)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #fffaf0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #ff5722;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Custom Array Sort (Bubble Sort)</h2>
+    <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas">
+    <br>
+    <button onclick="customSort()">Sort Array</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function customSort() {
+      let input = document.getElementById("arrayInput").value;
+      let arr = input.split(",").map(num => num.trim()).map(Number);
+
+      if (arr.length === 0 || arr.some(isNaN)) {
+        document.getElementById("result").innerText = "Please enter valid numbers!";
+        return;
+      }
+
+      // Bubble Sort Algorithm
+      for (let i = 0; i < arr.length - 1; i++) {
+        for (let j = 0; j < arr.length - i - 1; j++) {
+          if (arr[j] > arr[j + 1]) {
+            // swap
+            let temp = arr[j];
+            arr[j] = arr[j + 1];
+            arr[j + 1] = temp;
+          }
+        }
+      }
+
+      document.getElementById("result").innerText = `Sorted Array: [${arr.join(", ")}]`;
+    }
+  </script>
+</body>
+</html>
